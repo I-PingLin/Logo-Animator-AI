@@ -1,0 +1,68 @@
+<div class="bg-gray-800 p-8 rounded-2xl shadow-2xl w-full">
+  <h2 class="text-3xl font-bold text-white mb-6">1. Design Your Logo</h2>
+
+  <div class="space-y-6">
+    <div>
+      <label for="description" class="block text-sm font-medium text-gray-300 mb-2">
+        Describe your company and the logo you envision:
+      </label>
+      <textarea
+        id="description"
+        name="description"
+        rows="4"
+        class="block w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:ring-teal-500 focus:border-teal-500 transition"
+        placeholder="e.g., A tech startup focused on sustainable energy, using a leaf and a lightning bolt."
+        [ngModel]="description()"
+        (ngModelChange)="description.set($event)">
+      </textarea>
+    </div>
+
+    <div>
+      <label class="block text-sm font-medium text-gray-300 mb-2">Aspect Ratio:</label>
+      <div class="flex items-center space-x-4">
+        @for(ratio of aspectRatios; track ratio.value) {
+          <label class="flex items-center text-white cursor-pointer">
+            <input 
+              type="radio" 
+              name="aspectRatio" 
+              class="h-4 w-4 text-teal-600 bg-gray-700 border-gray-500 focus:ring-teal-500" 
+              [value]="ratio.value"
+              [checked]="aspectRatio() === ratio.value"
+              (change)="aspectRatio.set(ratio.value)">
+            <span class="ml-2">{{ ratio.label }}</span>
+          </label>
+        }
+      </div>
+    </div>
+
+    <button
+      (click)="generateLogo()"
+      [disabled]="isLoading()"
+      class="w-full flex justify-center items-center px-6 py-3 border border-transparent text-base font-medium rounded-lg text-white bg-teal-600 hover:bg-teal-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-teal-500 disabled:bg-gray-500 disabled:cursor-not-allowed transition-colors duration-300">
+      @if (isLoading()) {
+        <svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+          <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+        </svg>
+        <span>Generating...</span>
+      } @else {
+        <span>Generate Logo</span>
+      }
+    </button>
+  </div>
+
+  @if (error()) {
+    <div class="mt-4 p-4 bg-red-900 border border-red-700 text-red-200 rounded-lg">
+      <p>{{ error() }}</p>
+    </div>
+  }
+
+  @if (generatedImage()) {
+    <div class="mt-8 text-center">
+      <h3 class="text-xl font-semibold text-white mb-4">Your Generated Logo:</h3>
+      <div class="bg-gray-700 p-4 rounded-lg inline-block">
+        <img [src]="generatedImage()" alt="Generated Logo" class="max-w-xs mx-auto rounded-md shadow-lg" />
+      </div>
+    </div>
+  }
+</div>
